@@ -3,6 +3,7 @@ import asyncio
 import uuid
 from pathlib import Path
 
+
 from fastapi import Depends, FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, Response
@@ -443,3 +444,11 @@ async def not_found(request: Request, exc):
         status_code=404,
         content={"detail": "Not found", "path": str(request.url.path), "method": request.method},
     )
+
+import os
+import uvicorn
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 8080))  # IMPORTANT: default 8080
+    uvicorn.run("main:app", host="0.0.0.0", port=port)
+
