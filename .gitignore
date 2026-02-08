@@ -1,0 +1,25 @@
+# Env files (secrets)
+api/.env
+web/.env
+.env
+.env.local
+
+# Python
+api/venv/
+backend/venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Node
+node_modules/
+web/node_modules/
+
+# Build / IDE
+web/dist/
+*.log
+.idea/
+.vscode/
+
+# SQLite (optional; uncomment to ignore DB)
+# api/wardrobe.db

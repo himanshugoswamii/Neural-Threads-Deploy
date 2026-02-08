@@ -1,0 +1,260 @@
+:root {
+  --maroon: #500000;
+  --cream: #faf8f5;
+  --background: #faf8f5;
+  --card-bg: #ffffff;
+  --border: #e8e6e3;
+  --text-primary: #1a1a1a;
+  --text-muted: #5c5c5c;
+  --error-bg: #fef2f2;
+  --font-cursive: 'Dancing Script', cursive;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--background);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  color: var(--maroon);
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+input, select, textarea {
+  font-family: inherit;
+}
+
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  padding-bottom: 80px;
+}
+
+.tabs {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: var(--card-bg);
+  border-top: 1px solid var(--border);
+  padding: 12px 0;
+  z-index: 100;
+}
+
+.tabs a {
+  color: var(--text-muted);
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 8px;
+}
+
+.tabs a.active {
+  color: var(--maroon);
+  font-weight: 600;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
+}
+
+.page-title {
+  font-family: var(--font-cursive);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  border: none;
+  font-size: 0.95rem;
+}
+
+.btn-primary {
+  background: var(--maroon);
+  color: var(--cream);
+}
+
+.btn-secondary {
+  background: var(--card-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+.error-box {
+  background: var(--error-bg);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 16px 20px;
+  color: #b91c1c;
+  font-size: 0.9rem;
+}
+
+.loading-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  color: var(--text-muted);
+}
+
+.loading-center .spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border);
+  border-top-color: var(--maroon);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Welcome page */
+.welcome-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 80px 28px 48px;
+  position: relative;
+}
+.welcome-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url(/homepage-hero.png);
+  background-size: cover;
+  background-position: center;
+}
+.welcome-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(250, 248, 245, 0.52);
+  pointer-events: none;
+}
+.welcome-doodles-top {
+  position: absolute;
+  top: 48px;
+  left: 32px;
+  right: 32px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  font-size: 26px;
+  opacity: 0.82;
+}
+.welcome-content {
+  position: relative;
+  z-index: 1;
+  transition: opacity 0.8s ease, transform 0.6s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.welcome-logo-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.welcome-logo-row h1 {
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+.welcome-tagline {
+  font-size: 17px;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin: 0 0 20px;
+}
+.welcome-scribble {
+  width: 48px;
+  height: 2px;
+  background: var(--border);
+  margin-bottom: 20px;
+}
+.welcome-message {
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  text-align: center;
+  max-width: 320px;
+  margin: 0;
+}
+.welcome-thats-all {
+  margin-top: 20px;
+  font-size: 18px;
+  color: var(--text-primary);
+  font-style: italic;
+  letter-spacing: 1px;
+}
+.welcome-doodles-bottom {
+  display: flex;
+  justify-content: space-around;
+  padding: 0 60px;
+  margin-bottom: 16px;
+  font-size: 26px;
+  opacity: 0.82;
+}
+.welcome-footer {
+  position: relative;
+  z-index: 1;
+  transition: opacity 0.8s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.welcome-button {
+  display: inline-block;
+  background: var(--text-primary);
+  color: var(--cream);
+  padding: 16px 48px;
+  border-radius: 12px;
+  min-width: 200px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.welcome-button:hover {
+  opacity: 0.9;
+}
